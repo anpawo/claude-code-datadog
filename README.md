@@ -1,5 +1,14 @@
 # Claude Code in Datadog LLM Observability
 
+Claude Code's traces reach Datadog LLM Observability with no token counts, because its model-call spans lack the
+`gen_ai` attributes Datadog reads. This OpenTelemetry Collector config adds them, so each model call shows its tokens
+and an estimated cost.
+
+Datadog's [own OpenTelemetry setup for Claude Code](https://docs.datadoghq.com/ai_agents_console/setup/) sends metrics
+and logs to Agent Console. Use this repo if you also want the traces, call by call, in LLM Observability.
+
+## How it runs
+
 Every Claude Code session on my Mac sends its OpenTelemetry traces, metrics and logs to Datadog (us5) through a
 native OpenTelemetry Collector run by launchd. Each turn, model call and tool call (with its command and duration)
 shows up in LLM Observability (the "Agent Observability" pages in the app), with token counts and an estimated cost.
@@ -65,3 +74,7 @@ email and ids (`user.email`, `user.account_id`, `user.account_uuid`, `organizati
 
 Each model call resends the whole conversation, so nearly every input token is a reread served from the prompt
 cache, and the input tokens of a session are its number of calls times its average context.
+
+## License
+
+[MIT](LICENSE)
